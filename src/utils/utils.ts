@@ -110,7 +110,7 @@ export function parsePageTitleParts(rawName: string): PageTitleParts {
 
   // Title is everything after the colon. For unstructured names (no colon),
   // remove arrow token and any leading emoji tag so compose() won't duplicate it.
-  let title = afterColon.length > 0 ? afterColon.replace(/^\s+/, '') : name.replace(/^(\s*↳\s*)/, '');
+  let title = afterColon.length > 0 ? afterColon.replace(/^\s+/, '') : name.replace(/^\s*(?:↳\s*)?/, '');
   if (afterColon.length === 0) {
     const { remainder } = detectLeadingEmoji(title);
     title = remainder.replace(/^\s+/, '');
