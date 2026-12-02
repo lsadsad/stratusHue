@@ -67,6 +67,19 @@ describe('date tagger — addOrReplaceDateInPageTitle', () => {
     expect(result).toBe(`My Page - ${TOKEN_NUMERIC}`);
   });
 
+  it('updates an indented page date without duplicating its emoji', () => {
+    const name = '        🚧 MVP Staging · - 12.02.2026';
+    const result = addOrReplaceDateInPageTitle(name, 'numeric', 'suffix');
+    expect(result).toBe(`        🚧 MVP Staging · - ${TOKEN_NUMERIC}`);
+    expect(addOrReplaceDateInPageTitle(result, 'numeric', 'suffix')).toBe(result);
+  });
+
+  it('preserves indentation and emoji when changing an unstructured page to a prefix date', () => {
+    const name = '        🚧 MVP Staging · - 12.02.2026';
+    expect(addOrReplaceDateInPageTitle(name, 'numeric', 'prefix'))
+      .toBe(`        ↳ 🚧 ${TOKEN_NUMERIC} : MVP Staging ·`);
+  });
+
   it('prefix → suffix: no double date', () => {
     const prefixed = addOrReplaceDateInPageTitle('My Page', 'numeric', 'prefix');
     const result = addOrReplaceDateInPageTitle(prefixed, 'numeric', 'suffix');
